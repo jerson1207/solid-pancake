@@ -1,4 +1,10 @@
-<div>
-  <h1 class="font-bold text-4xl underline bg-red-400">Pages#test</h1>
-  <p>Find me in app/views/pages/home.html.erb</p>
-</div>
+<h1>Home Page</h1>
+<% if user_signed_in? %>
+  <%= current_user.email %>
+  <%= button_to "Logout",
+      destroy_user_session_path,
+      method: :delete,
+      class: "text-red-600" %>
+<% else %>
+  <%= link_to "sign in", user_session_path %>
+<% end %>
